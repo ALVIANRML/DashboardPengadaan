@@ -1,46 +1,60 @@
-import React, { useContext } from 'react';
+import React, { useContext, useState } from 'react';
 import {
   AppstoreOutlined,
   FileDoneOutlined,
   FileImageOutlined,
-  UploadOutlined,
 } from '@ant-design/icons';
-import { Layout, Menu } from 'antd';
+import { Layout, Menu, Grid } from 'antd';
 import { AppContext } from '../context/AppContext';
 import LogoPtpn from '../assets/img/PTPN-4.png';
 import '../assets/css/sider.css';
 
 const { Sider } = Layout;
+const { useBreakpoint } = Grid;
 
 const SideBar = ({ collapsed, setCollapsed }) => {
   const { handleRoute, route } = useContext(AppContext);
+  const screens = useBreakpoint();
+
+  // Tentukan lebar dinamis tergantung ukuran layar
+  const getSiderWidth = () => {
+    if (screens.xxl) return 240;
+    if (screens.xl) return 220;
+    if (screens.lg) return 200;
+    return 80; // collapsed pada ukuran kecil
+  };
 
   return (
     <Sider
       collapsible
       collapsed={collapsed}
       onCollapse={(value) => setCollapsed(value)}
+      collapsedWidth={80}
+      width={getSiderWidth()}
+      breakpoint="lg"
+      onBreakpoint={(broken) => {
+        if (broken) setCollapsed(true);
+      }}
       style={{
-        backgroundColor: '#d1fae5', // Sage green
+        backgroundColor: '#d1fae5',
         position: 'fixed',
         left: 0,
         top: 0,
         height: '100vh',
         zIndex: 1200,
+        transition: 'all 0.3s ease',
       }}
-      width="12vw"
-      collapsedWidth={80}
-      breakpoint="lg"
-      theme="light">
+      theme="light"
+    >
       <div
         style={{
           display: 'flex',
           alignItems: 'center',
           justifyContent: collapsed ? 'center' : 'start',
           padding: '16px',
-          flexDirection: 'row',
           gap: 10,
-        }}>
+        }}
+      >
         <img
           src={LogoPtpn}
           alt="Company Logo"
@@ -53,12 +67,13 @@ const SideBar = ({ collapsed, setCollapsed }) => {
         {!collapsed && (
           <h3
             style={{
-              color: '#065f46', // teks hijau gelap
+              color: '#065f46',
               fontSize: '14px',
               margin: 0,
               textAlign: 'left',
               fontWeight: 'bold',
-            }}>
+            }}
+          >
             Dashboard <br />
             Pengadaan Vendor
           </h3>
@@ -68,7 +83,7 @@ const SideBar = ({ collapsed, setCollapsed }) => {
       <Menu
         style={{
           height: '100%',
-          backgroundColor: '#d1fae5', // Sage green
+          backgroundColor: '#d1fae5',
           padding: 10,
           width: '100%',
           fontSize: 17,
@@ -81,12 +96,12 @@ const SideBar = ({ collapsed, setCollapsed }) => {
         selectedKeys={[route]}
         items={[
           {
-            key: 'dashboardUtama',
+            key: 'Dashboardrupa',
             icon: <AppstoreOutlined style={{ color: '#065f46' }} />,
             label: 'Dashboard Utama',
           },
           {
-            key: 'Dashboardrupa',
+            key: 'dashboardUtama',
             icon: <FileImageOutlined style={{ color: '#065f46' }} />,
             label: 'Rupa',
           },

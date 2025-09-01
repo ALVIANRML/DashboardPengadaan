@@ -1,12 +1,12 @@
 // components/TopCardGroup.jsx
-import React, { useContext, useEffect, useState } from 'react';
-import { AppContext } from '../../../context/AppContext';
-import { Row, Col, Card } from 'antd';
-import { LineChartOutlined } from '@ant-design/icons';
-import CountUp from 'react-countup';
-import config from '../../../API/config';
-import axios from 'axios';
-
+import React, { useContext, useEffect, useState } from "react";
+import { AppContext } from "../../../context/AppContext";
+import { Row, Col, Card } from "antd";
+import { LineChartOutlined } from "@ant-design/icons";
+import CountUp from "react-countup";
+import config from "../../../API/config";
+import axios from "axios";
+import "../../../assets/css/topCard.css"
 export default function TopCardGroup() {
   const { tanggal_start, tanggal_end } = useContext(AppContext);
   const [terhadapRkap, setTerhadapRkap] = useState(null);
@@ -34,7 +34,7 @@ export default function TopCardGroup() {
         }
       } catch (error) {
         if (isMounted) {
-          console.error('Error Message:', error);
+          console.error("Error Message:", error);
         }
       }
     };
@@ -46,61 +46,66 @@ export default function TopCardGroup() {
 
   const formatNominal = (value) => {
     if (value >= 1_000_000_000_000) {
-      return { val: value / 1_000_000_000_000, unit: 'Triliun' };
+      return { val: value / 1_000_000_000_000, unit: "Triliun" };
     } else if (value >= 1_000_000_000) {
-      return { val: value / 1_000_000_000, unit: 'Miliar' };
+      return { val: value / 1_000_000_000, unit: "Miliar" };
     } else if (value >= 1_000_000) {
-      return { val: value / 1_000_000, unit: 'Juta' };
+      return { val: value / 1_000_000, unit: "Juta" };
     } else if (value >= 1_000) {
-      return { val: value / 1_000, unit: 'Ribu' };
+      return { val: value / 1_000, unit: "Ribu" };
     } else {
-      return { val: value, unit: '' };
+      return { val: value, unit: "" };
     }
   };
 
   return (
-    <Row
-      gutter={10}
-      style={{ marginBottom: '2vh' }}>
+    <Row gutter={10} style={{ marginBottom: "2vh" }}>
       {[
         {
-          title: 'TERHADAP RKAP',
+          title: "TERHADAP RKAP",
           value: terhadapRkap?.PERSEN ?? 0,
           nominal: terhadapRkap?.HITUNGAN ?? 0,
         },
         {
-          title: 'TERHADAP HPS',
+          title: "TERHADAP HPS",
           value: terhadapHps?.PERSEN ?? 0,
           nominal: terhadapHps?.HITUNGAN ?? 0,
         },
         {
-          title: 'PROCUREMANT EXCELLENCE',
+          title: "PROCUREMANT EXCELLENCE",
           value: procurement?.PERSEN ?? 0,
           nominal: procurement?.HITUNGAN ?? 0,
         },
       ].map((item, index) => (
-        <Col
-          span={7}
-          key={index}>
+        <Col xs={24} sm={24} md={24} lg={25} xl={27} xxl={8}>
           <Card
             className="top-card"
             style={{
-              height: 'auto',
-              overflow: 'hidden',
-            }}>
+              height: "auto",
+              overflow: "hidden",
+            }}
+          >
             <div className="container">
-              <h1 className="title-topcard">{item.title}</h1>
+              <h1
+                className="title-topcard"
+                style={{
+                  fontSize:
+                    window.innerWidth < 480
+                      ? "18px"
+                      : window.innerWidth < 768
+                      ? "24px"
+                      : "24px",
+                }}
+              >
+                {item.title}
+              </h1>
 
               <div className="rupa-item-wrapper">
                 <div className="rupa-box">
-                  {item.title === '% CAPAIAN (REAL VS RUPA)' ? (
+                  {item.title === "% CAPAIAN (REAL VS RUPA)" ? (
                     <>
                       REAL <br />
-                      <CountUp
-                        end={item.value || 0}
-                        duration={2}
-                      />
-                      %
+                      <CountUp end={item.value || 0} duration={2} />%
                     </>
                   ) : (
                     (() => {
@@ -108,12 +113,11 @@ export default function TopCardGroup() {
                       return (
                         <>
                           <b>NOMINAL</b> <br />
-                          Rp{' '}
-                          <CountUp
+                          Rp <CountUp
                             end={val}
                             decimals={3}
                             duration={2}
-                          />{' '}
+                          />{" "}
                           {unit}
                         </>
                       );

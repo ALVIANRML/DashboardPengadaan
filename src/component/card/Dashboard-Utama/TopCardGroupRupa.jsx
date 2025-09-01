@@ -1,10 +1,10 @@
-import React, { useContext, useEffect, useState } from 'react';
-import { AppContext } from '../../../context/AppContext';
-import { Row, Col, Card } from 'antd';
-import '../../../assets/css/topcardrupa.css';
-import CountUp from 'react-countup';
-import config from '../../../API/config';
-import axios from 'axios';
+import React, { useContext, useEffect, useState } from "react";
+import { AppContext } from "../../../context/AppContext";
+import { Row, Col, Card } from "antd";
+import "../../../assets/css/topcardrupa.css";
+import CountUp from "react-countup";
+import config from "../../../API/config";
+import axios from "axios";
 
 export default function TopCardGroupRupa() {
   const { tanggal_start, tanggal_end } = useContext(AppContext);
@@ -25,7 +25,7 @@ export default function TopCardGroupRupa() {
         const data = response.data.data;
         setData(data);
       } catch (error) {
-        console.error('Error Message:', error);
+        console.error("Error Message:", error);
       }
     };
     getData();
@@ -33,54 +33,69 @@ export default function TopCardGroupRupa() {
 
   const formatNominal = (value) => {
     if (value >= 1_000_000_000_000) {
-      return { val: value / 1_000_000_000_000, unit: 'Triliun' };
+      return { val: value / 1_000_000_000_000, unit: "Triliun" };
     } else if (value >= 1_000_000_000) {
-      return { val: value / 1_000_000_000, unit: 'Miliar' };
+      return { val: value / 1_000_000_000, unit: "Miliar" };
     } else if (value >= 1_000_000) {
-      return { val: value / 1_000_000, unit: 'Juta' };
+      return { val: value / 1_000_000, unit: "Juta" };
     } else if (value >= 1_000) {
-      return { val: value / 1_000, unit: 'Ribu' };
+      return { val: value / 1_000, unit: "Ribu" };
     } else {
-      return { val: value, unit: '' };
+      return { val: value, unit: "" };
     }
   };
 
   return (
-    <Row
-      gutter={10}
-      style={{ marginBottom: '2vh' }}>
+    <Row gutter={[16, 16]} style={{ marginBottom: "2vh" }}>
       {[
         {
-          title: 'RUPA SETAHUN',
+          title: (
+            <>
+              RUPA
+              <br />
+              (SETAHUN)
+            </>
+          ),
           value: data?.TOTAL_NILAI_RUPA ?? 0,
           paket: data?.TOTAL_PAKET_RUPA ?? 0,
         },
         {
-          title: 'PAKET SELESAI (SD)',
+          title: (
+            <>
+              PAKET SELESAI
+              <br />
+              (JANUARI S/D SAAT INI)
+            </>
+          ),
           value: data?.TOTAL_NILAI_REALISASI ?? 0,
           paket: data?.TOTAL_PAKET_REALISASI ?? 0,
         },
         {
-          title: '% CAPAIAN (REAL VS RUPA)',
+          title: (
+            <>
+              % CAPAIAN
+              <br />
+              (REAL VS RUPA)
+            </>
+          ),
           value: data?.PERSEN_CAPAIAN_NILAI ?? 0,
           persen: data?.PERSEN_CAPAIAN_PAKET ?? 0,
         },
       ].map((item, index) => (
-        <Col
-          span={7}
-          key={index}>
+        <Col xs={24} sm={12} md={8} lg={8} xl={8} xxl={8} key={index}>
           <Card
             className="top-card"
             style={{
-              height: 'auto',
-              overflow: 'hidden',
-            }}>
+              height: "auto",
+              overflow: "hidden",
+            }}
+          >
             <div className="container">
               <h1 className="title-topcard">{item.title}</h1>
 
               <div className="rupa-item-wrapper">
                 <div className="rupa-box">
-                  {item.title === '% CAPAIAN (REAL VS RUPA)' ? (
+                  {item.title === "% CAPAIAN (REAL VS RUPA)" ? (
                     <>
                       NOMINAL <br />
                       <CountUp
@@ -96,12 +111,11 @@ export default function TopCardGroupRupa() {
                       return (
                         <>
                           NOMINAL <br />
-                          Rp{' '}
-                          <CountUp
+                          Rp <CountUp
                             end={val}
                             decimals={3}
                             duration={2}
-                          />{' '}
+                          />{" "}
                           {unit}
                         </>
                       );
@@ -110,7 +124,7 @@ export default function TopCardGroupRupa() {
                 </div>
 
                 <div className="rupa-box">
-                  {item.title === '% CAPAIAN (REAL VS RUPA)' ? (
+                  {item.title === `% CAPAIAN (REAL VS RUPA)` ? (
                     <>
                       PAKET <br />
                       <CountUp
@@ -123,11 +137,7 @@ export default function TopCardGroupRupa() {
                   ) : (
                     <>
                       PAKET <br />
-                      <CountUp
-                        end={item.paket || 0}
-                        duration={2}
-                      />{' '}
-                      Paket
+                      <CountUp end={item.paket || 0} duration={2} /> Paket
                     </>
                   )}
                 </div>

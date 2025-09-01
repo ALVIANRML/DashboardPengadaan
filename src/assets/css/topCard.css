@@ -6,8 +6,10 @@
 
 .title-topcard{
   color: white;
-  font-size: 1.5rem;
   text-align: center;
+  font-size: clamp(1.2rem, 2vw + 0.5rem, 2.5rem);
+  font-weight: bold;
+  margin-bottom: 12px;
 }
 
 .container-top-card {
@@ -48,8 +50,29 @@ border: 1px solid black;
   font-size: 1.5rem;
   color: white;
   border-right: 1px solid white;
+  
 }
 
 .rupa-box:last-child {
   border-right: none;
+}
+
+.rupa-item-wrapper {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.rupa-box {
+  flex: 1 1 calc(50% - 8px); /* 2 kolom */
+
+  padding: 16px;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .rupa-box {
+    flex: 1 1 100%; /* 1 kolom di tablet atau hp */
+  }
 }

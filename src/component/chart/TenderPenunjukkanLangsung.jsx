@@ -9,7 +9,7 @@ const InvestasiEksploitasi = ({ detailMode = false, data }) => {
       type: 'pie',
       backgroundColor: 'transparent',
       plotBackgroundColor: 'transparent',
-      height: detailMode ? 650 : 550,
+      height: detailMode ? 650 : 600,
       // Konfigurasi 3D
       options3d: {
         enabled: true,

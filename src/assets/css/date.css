@@ -1,24 +1,35 @@
 .date-filter {
-  display: flex;
-  width: 100%;
-  justify-content: space-between;
+
+  width: auto;
   align-items: center;
   background: transparent;
   border-radius: 8px;
+
+  gap: 12px;
+  flex-wrap: wrap; /* biar responsif di mobile */
 }
 
-.date-filter > div {
+.date-filter {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
+  width: 100%;
+  background: transparent;
+  border-radius: 8px;
+  justify-content: flex-end; /* kanan di layar besar */
 }
 
-.date-filter span {
+/* Teks Label */
+.date-filter span,
+.date-filter p {
   font-weight: 600;
   font-size: 1.1rem;
   color: #388e3c;
+  margin: 0; /* Hapus margin default p */
 }
 
+/* Picker Style */
 .date-filter .ant-picker {
   width: 150px;
   border-radius: 6px;
@@ -29,7 +40,7 @@
   border: 1px solid #75a5a1;
 }
 
-.ant-picker-input input::placeholder {
+.date-filter .ant-picker-input input::placeholder {
   color: #388e3c !important;
   opacity: 0.9;
   font-size: 1rem;
@@ -42,7 +53,7 @@
 }
 
 .date-filter .ant-picker .ant-picker-input {
-  padding: 10px 12px;
+  padding: 8px 12px;
 }
 
 .date-filter .ant-picker-suffix {
@@ -58,4 +69,32 @@
 .date-filter .ant-picker:hover {
   border-color: #81c784;
   box-shadow: 0 0 6px rgba(129, 199, 132, 0.6);
+}
+
+/* xs - ponsel kecil */
+@media (max-width: 575px) {
+  .date-filter {
+    justify-content: center;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .date-filter .ant-picker {
+    width: 100%;
+    max-width: 300px;
+  }
+}
+
+/* sm - ponsel besar */
+@media (min-width: 576px) and (max-width: 767px) {
+  .date-filter {
+    justify-content: center;
+  }
+}
+
+/* md - tablet */
+@media (min-width: 768px) and (max-width: 991px) {
+  .date-filter {
+    justify-content: flex-end;
+  }
 }

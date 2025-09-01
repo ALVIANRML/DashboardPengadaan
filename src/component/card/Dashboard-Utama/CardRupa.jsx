@@ -1,26 +1,26 @@
-import React, { useState, useEffect, useContext } from 'react';
-import { AppContext } from '../../../context/AppContext';
-import { Row, Col, Card, Button, Modal } from 'antd';
-import NilaiPaketKso from '../../chart/chartRupa/NilaiPaketKso';
-import NilaiPaketRegII from '../../chart/chartRupa/NilaiPaketRegII';
-import PaketKso from '../../chart/chartRupa/PaketKso';
-import PaketRegII from '../../chart/chartRupa/PaketRegII';
-import '../../../assets/css/cardRupa.css';
+import React, { useState, useEffect, useContext } from "react";
+import { AppContext } from "../../../context/AppContext";
+import { Row, Col, Card, Button, Modal } from "antd";
+import NilaiPaketKso from "../../chart/chartRupa/NilaiPaketKso";
+import NilaiPaketRegII from "../../chart/chartRupa/NilaiPaketRegII";
+import PaketKso from "../../chart/chartRupa/PaketKso";
+import PaketRegII from "../../chart/chartRupa/PaketRegII";
+import "../../../assets/css/cardRupa.css";
 import {
   CheckCircleOutlined,
   TeamOutlined,
   BarChartOutlined,
-} from '@ant-design/icons';
-import CountUp from 'react-countup';
-import axios from 'axios';
-import config from '../../../API/config';
+} from "@ant-design/icons";
+import CountUp from "react-countup";
+import axios from "axios";
+import config from "../../../API/config";
 
 export default function CardIsi() {
   const { tanggal_start, tanggal_end } = useContext(AppContext);
   const [dataReg2, setDataReg2] = useState(null);
   const [dataKSO, setDataKSO] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [modalContent, setModalContent] = useState('');
+  const [modalContent, setModalContent] = useState("");
 
   //Get Data Regional 2
   useEffect(() => {
@@ -42,7 +42,7 @@ export default function CardIsi() {
         }
       } catch (error) {
         if (isMounted) {
-          console.error('Error Message Get Reg 2: ', error);
+          console.error("Error Message Get Reg 2: ", error);
         }
       }
     };
@@ -72,7 +72,7 @@ export default function CardIsi() {
         }
       } catch (error) {
         if (mount) {
-          console.error('Error Message get KSO: ', error);
+          console.error("Error Message get KSO: ", error);
         }
       }
     };
@@ -84,15 +84,15 @@ export default function CardIsi() {
 
   const formatNominal = (value) => {
     if (value >= 1_000_000_000_000) {
-      return { val: value / 1_000_000_000_000, unit: 'Triliun' };
+      return { val: value / 1_000_000_000_000, unit: "Triliun" };
     } else if (value >= 1_000_000_000) {
-      return { val: value / 1_000_000_000, unit: 'Miliar' };
+      return { val: value / 1_000_000_000, unit: "Miliar" };
     } else if (value >= 1_000_000) {
-      return { val: value / 1_000_000, unit: 'Juta' };
+      return { val: value / 1_000_000, unit: "Juta" };
     } else if (value >= 1_000) {
-      return { val: value / 1_000, unit: 'Ribu' };
+      return { val: value / 1_000, unit: "Ribu" };
     } else {
-      return { val: value, unit: '' };
+      return { val: value, unit: "" };
     }
   };
 
@@ -112,35 +112,15 @@ export default function CardIsi() {
   const renderModalContent = () => {
     switch (modalContent) {
       case 1:
-        return (
-          <PaketRegII
-            detailMode={true}
-            data={dataReg2}
-          />
-        );
+        return <PaketRegII detailMode={true} data={dataReg2} />;
       case 2:
-        return (
-          <NilaiPaketRegII
-            detailMode={true}
-            data={dataReg2}
-          />
-        );
+        return <NilaiPaketRegII detailMode={true} data={dataReg2} />;
       case 3:
-        return (
-          <PaketKso
-            detailMode={true}
-            data={dataKSO}
-          />
-        );
+        return <PaketKso detailMode={true} data={dataKSO} />;
       case 4:
-        return (
-          <NilaiPaketKso
-            detailMode={true}
-            data={dataKSO}
-          />
-        );
+        return <NilaiPaketKso detailMode={true} data={dataKSO} />;
       default:
-        return <p style={{ color: 'white' }}>Tidak ada konten.</p>;
+        return <p style={{ color: "white" }}>Tidak ada konten.</p>;
     }
   };
 
@@ -148,86 +128,151 @@ export default function CardIsi() {
     <div>
       {[
         {
-          title: 'REGIONAL 2',
+          title: "REGIONAL 2",
           // card 1
-          titleCard1: 'RUPA REGIONAL 2 (SETAHUN)',
+          titleCard1: (
+            <>
+              RUPA
+              <br />
+              REGIONAL 2
+              <br />
+              (SETAHUN)
+            </>
+          ),
           persentase1: dataReg2?.PERSEN_PAKET_RUPA_REAL ?? 0,
           paket1: dataReg2?.TOTAL_PAKET_RUPA ?? 0,
           nominal1: dataReg2?.TOTAL_NILAI_RUPA ?? 0,
           icon1: TeamOutlined,
 
           //   card 2
-          titleCard2: 'CHART PAKET REGIONAL 2',
+          titleCard2: (
+            <>
+              CHART PAKET
+              <br />
+              REGIONAL 2
+            </>
+          ),
           modal2: 1,
           ChartCard2: PaketRegII,
           chartData2: dataReg2,
 
           //   card 3
-          titleCard3: 'PAKET SELESAI (SD) REGIONAL 2',
+          titleCard3: (
+            <>
+              PAKET SELESAI
+              <br />
+              REGIONAL 2
+              <br />
+              (1 JANUARI S/D SAAT INI)
+            </>
+          ),
           persentase3: dataReg2?.PERSEN_PAKET_REAL_RUPA ?? 0,
           paket3: dataReg2?.TOTAL_PAKET_REALISASI ?? 0,
           nominal3: dataReg2?.TOTAL_NILAI_REALISASI ?? 0,
           icon3: CheckCircleOutlined,
 
           //   card 4
-          titleCard4: 'NILAI PAKET REGIONAL 2',
+          titleCard4: (
+            <>
+              CHART NILAI PAKET
+              <br />
+              REGIONAL 2
+              <br />
+              (REAL VS RUPA)
+            </>
+          ),
           modal4: 2,
           ChartCard4: NilaiPaketRegII,
           chartData4: dataReg2,
         },
         {
-          title: 'KSO (EKS. N2)',
+          title: (
+            <>
+              RUPA
+              <br />
+              KSO EKS N2
+              <br />
+              (SETAHUN)
+            </>
+          ),
           // card 1
-          titleCard1: 'RUPA KSO (EKS. N2) (SETAHUN)',
+          titleCard1: (
+            <>
+              RUPA
+              <br />
+              KSO EKS N2
+              <br />
+              (SETAHUN)
+            </>
+          ),
           persentase1: dataKSO?.PERSEN_PAKET_RUPA_REAL ?? 0,
           paket1: dataKSO?.TOTAL_PAKET_RUPA ?? 0,
           nominal1: dataKSO?.TOTAL_NILAI_RUPA ?? 0,
           icon1: BarChartOutlined,
 
           //   card 2
-          titleCard2: 'CHART PAKET KSO',
+          titleCard2: (
+            <>
+              CHART PAKET
+              <br />
+              KSO EKS N2
+            </>
+          ),
           ChartCard2: PaketKso,
           chartData2: dataKSO,
           modal2: 3,
 
           //   card 3
-          titleCard3: 'PAKET SELESAI (SD) KSO',
+          titleCard3: (
+            <>
+              PAKET SELESAI
+              <br />
+              KSO EKS N2
+              <br />
+              (1 JANUARI S/D SAAT INI)
+            </>
+          ),
           persentase3: dataKSO?.PERSEN_PAKET_REAL_RUPA ?? 0,
           paket3: dataKSO?.TOTAL_PAKET_REALISASI ?? 0,
           nominal3: dataKSO?.TOTAL_NILAI_REALISASI ?? 0,
           icon3: CheckCircleOutlined,
 
           //   card 4
-          titleCard4: 'CHART NILAI PAKET KSO',
+          titleCard4: (
+            <>
+              CHART NILAI PAKET
+              <br />
+              KSO EKS N2
+              <br />
+              (REAL VS RUPA)
+            </>
+          ),
           ChartCard4: NilaiPaketKso,
           chartData4: dataKSO,
           modal4: 4,
         },
       ].map((item, index) => (
         <div key={index}>
-          <h1 style={{ color: 'black' }}>{item.title}</h1>
-          <Row
-            gutter={10}
-            style={{ marginBottom: '0vh' }}>
-            <Col span={5}>
+          <h1 style={{ color: "black" }}>{item.title}</h1>
+          <Row gutter={[16, 16]} style={{ marginBottom: "2vh" }}>
+            {/* Card 1 - RUPA */}
+            <Col xs={24} sm={12} md={12} lg={6} xl={6} xxl={6}>
               <Card
                 className="card-hover"
                 style={{
-                  backgroundColor: '#e0f2fe',
-                  overflow: 'hidden',
-                  borderRadius: '12px',
-                }}>
+                  backgroundColor: "#e0f2fe",
+                  overflow: "hidden",
+                  borderRadius: "12px",
+                  height: "100%",
+                }}
+              >
                 <div className="container">
                   <h4 className="title-rupa">{item.titleCard1}</h4>
 
                   <div className="middle-row-rupa">
                     <div className="middle-item border-right">
                       <p className="paket-rupa">
-                        <CountUp
-                          end={item.paket1}
-                          duration={2}
-                        />{' '}
-                        <br />
+                        <CountUp end={item.paket1} duration={2} /> <br />
                         Paket
                       </p>
                     </div>
@@ -250,12 +295,7 @@ export default function CardIsi() {
                         const { val, unit } = formatNominal(item.nominal1 || 0);
                         return (
                           <>
-                            Rp{' '}
-                            <CountUp
-                              end={val}
-                              decimals={3}
-                              duration={2}
-                            />{' '}
+                            Rp <CountUp end={val} decimals={3} duration={2} />{" "}
                             {unit}
                           </>
                         );
@@ -266,14 +306,16 @@ export default function CardIsi() {
               </Card>
             </Col>
 
-            <Col span={5}>
+            {/* Card 2 - Chart Paket */}
+            <Col xs={24} sm={12} md={12} lg={6} xl={6} xxl={6}>
               <Card
                 className="card-hover"
                 style={{
-                  backgroundColor: '#fef08a',
-                  // marginBottom: 16,
-                  overflow: 'hidden',
-                }}>
+                  backgroundColor: "#fef08a",
+                  overflow: "hidden",
+                  height: "100%",
+                }}
+              >
                 <div className="container">
                   <p className="title-rupa">
                     {item.titleCard2} <br />
@@ -286,31 +328,33 @@ export default function CardIsi() {
                   <Button
                     className="detail-btn"
                     type="primary"
-                    onClick={() => showModal(item.modal2)}>
+                    onClick={() => showModal(item.modal2)}
+                    block
+                  >
                     Lihat Detail
                   </Button>
                 </div>
               </Card>
             </Col>
-            <Col span={5}>
+
+            {/* Card 3 - Paket Selesai */}
+            <Col xs={24} sm={12} md={12} lg={6} xl={6} xxl={6}>
               <Card
                 className="card-hover"
                 style={{
-                  backgroundColor: '#e0f2fe',
-                  overflow: 'hidden',
-                  borderRadius: '12px',
-                }}>
+                  backgroundColor: "#e0f2fe",
+                  overflow: "hidden",
+                  borderRadius: "12px",
+                  height: "100%",
+                }}
+              >
                 <div className="container">
                   <h4 className="title-rupa">{item.titleCard3}</h4>
 
                   <div className="middle-row-rupa">
                     <div className="middle-item border-right">
                       <p className="paket-rupa">
-                        <CountUp
-                          end={item.paket3}
-                          duration={2}
-                        />{' '}
-                        <br />
+                        <CountUp end={item.paket3} duration={2} /> <br />
                         Paket
                       </p>
                     </div>
@@ -333,12 +377,7 @@ export default function CardIsi() {
                         const { val, unit } = formatNominal(item.nominal3 || 0);
                         return (
                           <>
-                            Rp{' '}
-                            <CountUp
-                              end={val}
-                              decimals={3}
-                              duration={2}
-                            />{' '}
+                            Rp <CountUp end={val} decimals={3} duration={2} />{" "}
                             {unit}
                           </>
                         );
@@ -348,18 +387,21 @@ export default function CardIsi() {
                 </div>
               </Card>
             </Col>
-            <Col span={5}>
+
+            {/* Card 4 - Chart Nilai */}
+            <Col xs={24} sm={12} md={12} lg={6} xl={6} xxl={6}>
               <Card
                 className="card-hover"
                 style={{
-                  backgroundColor: '#fef08a',
-                  // marginBottom: 16,
-                  overflow: 'hidden',
-                }}>
+                  backgroundColor: "#fef08a",
+                  overflow: "hidden",
+                  height: "100%",
+                }}
+              >
                 <div className="container">
                   <p className="title-rupa">
                     {item.titleCard4} <br />
-                    (REAL VS RUPA)
+                    
                   </p>
                   {React.createElement(item.ChartCard4, {
                     detailMode: false,
@@ -368,7 +410,9 @@ export default function CardIsi() {
                   <Button
                     className="detail-btn"
                     type="primary"
-                    onClick={() => showModal(item.modal4)}>
+                    onClick={() => showModal(item.modal4)}
+                    block
+                  >
                     Lihat Detail
                   </Button>
                 </div>
@@ -382,10 +426,11 @@ export default function CardIsi() {
         open={isModalOpen}
         onOk={handleOk}
         onCancel={handleCancel}
-        width={900}
+        width="90%"
         styles={{
-          body: { backgroundColor: '#F5F5F5', height: '80vh' },
-        }}>
+          body: { backgroundColor: "#F5F5F5", height: "80vh" },
+        }}
+      >
         {renderModalContent()}
       </Modal>
     </div>

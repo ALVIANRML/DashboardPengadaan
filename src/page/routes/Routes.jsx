@@ -13,7 +13,6 @@ export default function Route() {
       case 'dashboardUtama':
         return <DashboardUtama />;
       case 'Dashboardrupa':
-        // console.log(2)
         return <DashboardRupa />;
       case 'Dashboardsla':
         return <DashboardSlaFixed />;

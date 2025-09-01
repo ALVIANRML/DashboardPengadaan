@@ -96,7 +96,7 @@ export default function FabMenu() {
       <Button
         className="fab-main"
         onClick={toggleMenu}>
-        <PlusOutlined style={{ fontSize: '50px' }} />
+        <PlusOutlined style={{ fontSize: '20px' }} />
       </Button>
 
       {/* Sub-buttons */}

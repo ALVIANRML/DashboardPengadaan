@@ -5,7 +5,7 @@ const ApplicationContext = createContext();
 
 export default function AppContextProvider({ children }) {
   const [loged, setLoged] = useState(''); //Verify User ID
-  const [route, setRoute] = useState('dashboardUtama');
+  const [route, setRoute] = useState('Dashboardrupa');
   const [userLoged, setUserLoged] = useState(null);
   const [tanggal_start, setTanggal_start] = useState(
     dayjs().format('DD-MM-YYYY')
